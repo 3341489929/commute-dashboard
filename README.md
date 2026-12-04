@@ -1,5 +1,11 @@
 # 租房 × 求职 通勤决策大屏
 
+[![在线试用](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-%E7%82%B9%E6%AD%A4%E6%89%93%E5%BC%80-ff6b6b?style=for-the-badge)](https://3341489929.github.io/commute-dashboard/)
+[![MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![单文件](https://img.shields.io/badge/single--file-HTML-blue.svg)]()
+
+> **不想看代码？** 直接打开 → **<https://3341489929.github.io/commute-dashboard/>** ，点「先逛逛」就能看它怎么打分。
+
 **一句话**：把几个候选岗位和几套房源填进去，它按「通勤 / 财务 / 生活」算出综合分并排序，告诉你**哪套房值得租、哪家岗位会把你的通勤拖垮**。
 
 单文件 HTML，不需要服务器、不需要安装、不收集任何数据。双击就能用，也能直接丢到任何静态托管上。
@@ -59,7 +65,7 @@
 
 ### 在线使用
 
-打开 GitHub Pages 地址即可：<https://3341489929.github.io/commute-dashboard/>
+直接打开 <https://3341489929.github.io/commute-dashboard/> 即可（首次会提示填 Key，可先点「先逛逛」）。
 
 ### 本地使用
 
