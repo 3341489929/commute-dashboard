@@ -924,7 +924,7 @@
 const DEFAULT_DATA = {
   "companies": [
     {
-      "id": "J01",
+      "id": "J15",
       "name": "示例科技 A",
       "short": "示例A",
       "district": "滨江",
@@ -937,7 +937,7 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      "id": "J02",
+      "id": "J11",
       "name": "示例科技 B",
       "short": "示例B",
       "district": "西湖",
@@ -950,7 +950,7 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      "id": "J03",
+      "id": "J07",
       "name": "示例科技 C",
       "short": "示例C",
       "district": "上城",
@@ -963,7 +963,7 @@ const DEFAULT_DATA = {
       ]
     },
     {
-      "id": "J04",
+      "id": "J06",
       "name": "示例科技 D",
       "short": "示例D",
       "district": "余杭",
@@ -996,10 +996,10 @@ const DEFAULT_DATA = {
       },
       "note": "通勤型样本：离地铁近",
       "commute_matrix": {
-        "J01": 23,
-        "J02": 69,
-        "J03": 38,
-        "J04": 94
+        "J15": 23,
+        "J11": 69,
+        "J07": 38,
+        "J06": 94
       }
     },
     {
@@ -1021,10 +1021,10 @@ const DEFAULT_DATA = {
       },
       "note": "生活型样本：盒马商场都在 1 公里内",
       "commute_matrix": {
-        "J01": 65,
-        "J02": 27,
-        "J03": 47,
-        "J04": 56
+        "J15": 65,
+        "J11": 27,
+        "J07": 47,
+        "J06": 56
       }
     },
     {
@@ -1046,10 +1046,10 @@ const DEFAULT_DATA = {
       },
       "note": "省钱型样本：全场最便宜",
       "commute_matrix": {
-        "J01": 66,
-        "J02": 47,
-        "J03": 48,
-        "J04": 73
+        "J15": 66,
+        "J11": 47,
+        "J07": 48,
+        "J06": 73
       }
     },
     {
@@ -1071,10 +1071,10 @@ const DEFAULT_DATA = {
       },
       "note": "反例样本：商水商电 + 远",
       "commute_matrix": {
-        "J01": 53,
-        "J02": 62,
-        "J03": 53,
-        "J04": 87
+        "J15": 53,
+        "J11": 62,
+        "J07": 53,
+        "J06": 87
       }
     }
   ]
@@ -1084,6 +1084,24 @@ const DEFAULT_DATA = {
 const cloneData = o => JSON.parse(JSON.stringify(o));
 let companies = cloneData(DEFAULT_DATA.companies);
 let houses = cloneData(DEFAULT_DATA.houses);
+
+/* 坐标来源与置信度（v3.9）
+ *   high＝门牌/兴趣点，可直接当实测；mid＝片区中心或名字近似；low＝只到区，画 ±半径圈
+ *   不在这张表里的对象：有 lnglat 就按 high（用户自己填的坐标，自己负责） */
+const COORD_META = {
+  J15: { level: '兴趣点', confidence: 'high', src: '高德 POI · 样本大厦' },
+  J11: { level: '兴趣点', confidence: 'high', src: '高德 POI · 样本中心' },
+  J06: { level: '兴趣点', confidence: 'high', src: '高德 POI · 样本园区营销中心' },
+  J07: { level: '区县', confidence: 'low', radius: 2500, src: '「样本花园」高德 POI 查无，退到上城区（望江/近江一带）' },
+  H1: { level: '住宅区', confidence: 'high', src: '高德 POI · 示例小区1' },
+  H2: { level: '住宅区', confidence: 'high', src: '高德 POI · 示例小区2' },
+  H3: { level: '住宅区', confidence: 'high', src: '高德 POI · 示例小区3' },
+  H4: { level: '片区', confidence: 'mid', radius: 1500, src: '样本片区片区中心，具体小区未定' }
+};
+function coordMetaOf(o) {
+  return COORD_META[o && o.id] || (o && o.coord) || { level: '自定义', confidence: 'high', src: '数据里自带的坐标' };
+}
+const CONF_LABEL = { high: '高', mid: '中', low: '低' };
 
 /* ============================================================================
  * 1. 预警分级：唯一入口，颜色 / 文案 / 是否断线 全从这里出
@@ -2581,6 +2599,8 @@ function applyComputedPlans() {
   if (typeof COMMUTE_PLANS !== 'object' || !COMMUTE_PLANS) return false;
   if (!isDefaultRoster()) return false;
   houses.forEach(h => {
+    h.commute_matrix = h.commute_matrix || {};
+    h.route_steps = h.route_steps || {};      // 导入/示例数据可能没有这两个字段
     companies.forEach(c => {
       const p = COMMUTE_PLANS[`${h.id}|${c.id}`];
       if (!p) return;
