@@ -1,0 +1,7 @@
+# 放在仓库里会被忽略的东西
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

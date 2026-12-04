@@ -1,0 +1,158 @@
+{
+  "companies": [
+    {
+      "id": "J01",
+      "name": "示例科技 A",
+      "short": "示例A",
+      "district": "滨江",
+      "address": "样本大厦 8 号楼 10 层",
+      "salary": "10-15K",
+      "weight": 5,
+      "lnglat": [
+        120.215026,
+        30.183776
+      ]
+    },
+    {
+      "id": "J02",
+      "name": "示例科技 B",
+      "short": "示例B",
+      "district": "西湖",
+      "address": "样本中心 16 楼",
+      "salary": "10-15K·15薪",
+      "weight": 5,
+      "lnglat": [
+        120.103255,
+        30.263115
+      ]
+    },
+    {
+      "id": "J03",
+      "name": "示例科技 C",
+      "short": "示例C",
+      "district": "上城",
+      "address": "样本花园 2T-819",
+      "salary": "10-15K",
+      "weight": 3,
+      "lnglat": [
+        120.193,
+        30.236
+      ]
+    },
+    {
+      "id": "J04",
+      "name": "示例科技 D",
+      "short": "示例D",
+      "district": "余杭",
+      "address": "样本园区营销中心",
+      "salary": "8-12K·13薪",
+      "weight": 2,
+      "lnglat": [
+        120.009325,
+        30.270125
+      ]
+    }
+  ],
+  "houses": [
+    {
+      "id": "H1",
+      "name": "示例小区 1",
+      "district": "滨江 · 长河",
+      "rent": 2600,
+      "utility": "民水民电",
+      "payment": "押一付三",
+      "lnglat": [
+        120.200413,
+        30.186834
+      ],
+      "amenities": {
+        "subway_dist": 0.4,
+        "hema_dist": 2.6,
+        "mall_dist": 1.6,
+        "cinema_dist": 0.9
+      },
+      "note": "通勤型样本：离地铁近",
+      "commute_matrix": {
+        "J01": 23,
+        "J02": 69,
+        "J03": 38,
+        "J04": 94
+      }
+    },
+    {
+      "id": "H2",
+      "name": "示例小区 2",
+      "district": "西湖 · 文三",
+      "rent": 3200,
+      "utility": "民水民电",
+      "payment": "押一付一",
+      "lnglat": [
+        120.125581,
+        30.276439
+      ],
+      "amenities": {
+        "subway_dist": 0.3,
+        "hema_dist": 0.7,
+        "mall_dist": 0.9,
+        "cinema_dist": 2.4
+      },
+      "note": "生活型样本：盒马商场都在 1 公里内",
+      "commute_matrix": {
+        "J01": 65,
+        "J02": 27,
+        "J03": 47,
+        "J04": 56
+      }
+    },
+    {
+      "id": "H3",
+      "name": "示例小区 3",
+      "district": "拱墅 · 大关",
+      "rent": 2300,
+      "utility": "民水民电",
+      "payment": "押一付三",
+      "lnglat": [
+        120.156471,
+        30.306273
+      ],
+      "amenities": {
+        "subway_dist": 0.6,
+        "hema_dist": 1.9,
+        "mall_dist": 0.5,
+        "cinema_dist": 2.8
+      },
+      "note": "省钱型样本：全场最便宜",
+      "commute_matrix": {
+        "J01": 66,
+        "J02": 47,
+        "J03": 48,
+        "J04": 73
+      }
+    },
+    {
+      "id": "H4",
+      "name": "示例小区 4",
+      "district": "萧山 · 钱江世纪城",
+      "rent": 2800,
+      "utility": "商水商电",
+      "payment": "押一付一",
+      "lnglat": [
+        120.254158,
+        30.231242
+      ],
+      "amenities": {
+        "subway_dist": 0.2,
+        "hema_dist": 3.2,
+        "mall_dist": 1.1,
+        "cinema_dist": 1.3
+      },
+      "note": "反例样本：商水商电 + 远",
+      "commute_matrix": {
+        "J01": 53,
+        "J02": 62,
+        "J03": 53,
+        "J04": 87
+      }
+    }
+  ]
+}
